@@ -71,8 +71,9 @@ SELECT
 FROM [AdventureWorks2017].[Sales].[SalesOrderDetail] A,
     [AdventureWorks2017].[Sales].[SalesOrderDetail] B
 WHERE A.ProductID = B.ProductID
+AND A.UnitPriceDiscount = B.UnitPriceDiscount;
 
-
+-- Exemplo de uso de ROW_NUMBER() para rankear cidades por ordem decrescente
 SELECT
     PP.FirstName
     ,PP.LastName
@@ -82,3 +83,22 @@ SELECT
 FROM person.person PP
 INNER JOIN Person.BusinessEntityAddress BEA ON PP.BusinessEntityID = BEA.BusinessEntityID
 INNER JOIN Person.Address PA ON BEA.AddressID = PA.AddressID
+
+-- Lista de funcionários com seus respectivos nomes e gênero
+select
+	e.JobTitle 
+	,p.FirstName 
+	,p.LastName 
+	,e.Gender 
+from AdventureWorks2022.HumanResources.Employee e 
+inner join AdventureWorks2022.Person.Person p on e.BusinessEntityID = p.BusinessEntityID;
+
+-- Total de produtos por categorias
+select
+	ppc.Name as categoryName
+	,count(ppr.Name) as totalproducts
+from AdventureWorks2022.Production.Product ppr 
+left join AdventureWorks2022.Production.ProductSubcategory pps on pps.ProductSubcategoryID = ppr.ProductSubcategoryID 
+left join AdventureWorks2022.Production.ProductCategory ppc on ppc.ProductCategoryID = pps.ProductSubcategoryID 
+group by ppc.Name
+order by totalproducts desc;

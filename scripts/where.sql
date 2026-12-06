@@ -58,3 +58,16 @@ FROM
 LEFT JOIN [AdventureWorks2017].[Person].EmailAddress PE
     ON PP.BusinessEntityID = PE.BusinessEntityID
     WHERE PP.FirstName = 'Peter' AND PP.LastName = 'Krebs'
+
+-- Selecionando pedidos online dentro de um intervalo de datas e ordenando pelo total devido
+select 
+	soh.SalesOrderID 
+	,soh.SalesOrderNumber 
+	,soh.DueDate 
+	,soh.TotalDue 
+	,soh.OnlineOrderFlag 
+from AdventureWorks2022.sales.SalesOrderHeader soh 
+where 1=1
+and soh.OnlineOrderFlag = 1
+and soh.DueDate between '2013-01-01' and '2013-12-31'
+order by soh.TotalDue desc;
