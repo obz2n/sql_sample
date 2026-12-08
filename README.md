@@ -1,10 +1,10 @@
 # 🚀 SQL Avançado
 
 
-## 📌 Objetivo ##
+## Objetivo ##
 Dominar consultas complexas em **SQL**, modelagem de dados e otimização de performance.
 
-## 📖 O que estudar? ##
+## O que estudar? ##
 * 🔹 Joins Avançados → INNER, LEFT, RIGHT, FULL, CROSS, SELF JOIN
 * 🔹 Manipulação de strings → Transformação de dados
 * 🔹 Subqueries e CTEs → Melhor organização e performance
@@ -16,12 +16,12 @@ Dominar consultas complexas em **SQL**, modelagem de dados e otimização de per
 * 🔹 Stored Procedures e Triggers → Automação e eficiência
 * 🔹 Segurança e Governança → Controle de acesso e conformidade
 
-## 🛠️ Prática ##
+## Prática ##
 * ✅ Criar consultas otimizadas
 * ✅ Melhorar performance de queries usando índices e EXPLAIN ANALYZE
 * ✅ Construir procedures e triggers para automação
 
-## 👾 Banco de exemplo ##
+## Banco de exemplo ##
 
 [AdventureWorks2014](https://learn.microsoft.com/pt-br/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms)
 

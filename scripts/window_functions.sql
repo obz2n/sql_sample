@@ -133,3 +133,25 @@ FROM sales.SalesOrderDetail SOD
 INNER JOIN Production.Product P ON SOD.ProductID = P.ProductID
 INNER JOIN Production.ProductSubcategory PS ON P.ProductSubcategoryID = PS.ProductSubcategoryID
 GROUP BY SOD.SalesOrderID, SOD.ProductID, SOD.OrderQty, P.Name, PS.Name, SOD.ModifiedDate
+
+
+-- selecionando produtos com preço acima da média da subcategoria
+WITH ProdutosComMedia AS (
+    SELECT
+        p.ProductID,
+        p.Name AS Produto,
+        sc.Name AS Subcategoria,
+        p.ListPrice,
+        AVG(p.ListPrice) OVER (PARTITION BY p.ProductSubcategoryID) AS PrecoMedioSubcategoria
+    FROM Production.Product AS p
+    JOIN Production.ProductSubcategory AS sc
+        ON sc.ProductSubcategoryID = p.ProductSubcategoryID
+)
+SELECT
+    Produto,
+    Subcategoria,
+    ListPrice,
+    CAST(PrecoMedioSubcategoria AS DECIMAL(10,2)) AS PrecoMedioSubcategoria
+FROM ProdutosComMedia
+WHERE ListPrice > PrecoMedioSubcategoria
+ORDER BY ListPrice DESC;
