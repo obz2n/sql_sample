@@ -198,3 +198,31 @@ select
 from ranking
 where position <= 3
 order by category_name, subcategory_name, position
+
+
+
+-- faturamento total de cada mês e comparação com o mês anterior, mostrando a variação percentual.
+with base as (
+	select
+		year(OrderDate) as YearOrderDate 
+		,month(OrderDate) as MonthOrderDate
+		,sum(TotalDue) as TotalDue 
+	from Sales.SalesOrderHeader
+	group by year(OrderDate), month(OrderDate)
+)
+,comparacao as (
+	select
+		YearOrderDate
+		,MonthOrderDate
+		,TotalDue
+		,lag(TotalDue) over (order by YearOrderDate , MonthOrderDate) as lastTotalDue
+	from base
+)
+	select
+		YearOrderDate 
+		,MonthOrderDate 
+		,cast(TotalDue as decimal (10,2)) as TotalDue
+		,cast(LastTotalDue as decimal (10,2)) as LastTotalDue
+		,cast(100 * (TotalDue - LastTotalDue) / NULLIF(LastTotalDue, 0) as decimal (10,2)) as var
+	from comparacao 
+	order by YearOrderDate, MonthOrderDate;
