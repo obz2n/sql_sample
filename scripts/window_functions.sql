@@ -155,3 +155,46 @@ SELECT
 FROM ProdutosComMedia
 WHERE ListPrice > PrecoMedioSubcategoria
 ORDER BY ListPrice DESC;
+
+
+
+--Para cada categoria de produto, mostre os 3 produtos mais vendidos em quantidade (OrderQty), com a posição no ranking.
+with base as (
+select
+	ppr.ProductID 
+	,ppr.Name as product_name
+	,cast(ppr.ListPrice as decimal (10,2)) as ListPrice
+	,cast(sso.UnitPrice as decimal (10,2)) as UnitPrice 
+	,cast(sso.LineTotal as decimal (10,2)) as LIneTotal
+	,sso.OrderQty 
+	,pps.Name as subcategory_name
+	,ppc.name as category_name
+from AdventureWorks2022.Production.Product ppr
+join AdventureWorks2022.sales.SalesOrderDetail sso on sso.ProductID = ppr.ProductID 
+join AdventureWorks2022.Production.ProductSubcategory pps on pps.ProductSubcategoryID = ppr.ProductSubcategoryID 
+join AdventureWorks2022.Production.ProductCategory ppc on ppc.ProductCategoryID = pps.ProductCategoryID 
+)
+,ranking as (
+	select 
+		category_name 
+		,subcategory_name 
+		,product_name 
+		,OrderQty 
+		,DENSE_RANK() OVER (PARTITION BY category_name ORDER BY OrderQty DESC) AS position
+		,ListPrice
+		,UnitPrice
+		,LineTotal
+	from base 
+)
+select
+	category_name
+	,subcategory_name 
+	,product_name 
+	,position 
+	,OrderQty
+	,ListPrice
+	,UnitPrice
+	,LineTotal
+from ranking
+where position <= 3
+order by category_name, subcategory_name, position
