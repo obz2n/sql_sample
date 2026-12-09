@@ -45,7 +45,6 @@ WHERE CustomerID IN (SELECT CustomerID FROM [Sales].[SalesOrderHeader] WHERE Sub
 --ajustando o login do usuário para exibir apenas o nome do usuário
 SELECT
     HE.BusinessEntityID
-    --,HE.LoginID
     ,SUBSTRING(LoginID, CHARINDEX('\', LoginID) + 1, LEN(LoginID)) AS login
     ,HEDH.DepartmentID
     ,HD.Name
