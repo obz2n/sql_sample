@@ -226,3 +226,22 @@ with base as (
 		,cast(100 * (TotalDue - LastTotalDue) / NULLIF(LastTotalDue, 0) as decimal (10,2)) as var
 	from comparacao 
 	order by YearOrderDate, MonthOrderDate;
+
+
+--Encontrar os 5 produtos mais vendidos por categoria
+WITH VendasPorProduto AS (
+    SELECT 
+        P.ProductID,
+        P.Name AS Produto,
+        PS.Name AS Categoria,
+        COUNT(SD.SalesOrderID) AS TotalVendas,
+        RANK() OVER (PARTITION BY PS.Name ORDER BY COUNT(SD.SalesOrderID) DESC) AS Ranking
+    FROM Sales.SalesOrderDetail SD
+    JOIN Production.Product P ON SD.ProductID = P.ProductID
+    JOIN Production.ProductSubcategory PS ON P.ProductSubcategoryID = PS.ProductSubcategoryID
+    GROUP BY P.ProductID, P.Name, PS.Name
+)
+SELECT * 
+FROM VendasPorProduto
+WHERE Ranking <= 5
+ORDER BY Categoria, Ranking;

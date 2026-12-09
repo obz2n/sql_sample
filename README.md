@@ -1,4 +1,4 @@
-# 🚀 SQL Avançado
+# SQL Avançado
 
 
 ## Objetivo ##
