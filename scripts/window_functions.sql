@@ -244,3 +244,24 @@ SELECT *
 FROM VendasPorProduto
 WHERE Ranking <= 5
 ORDER BY Categoria, Ranking;
+
+-- Produtos com preço acima da média
+with base as (
+select
+	ppr.ProductID 
+	,ppr.Name as product
+	,pps.Name as subcategoryName
+	,cast(ppr.ListPrice as decimal (10,2)) as listprice
+	,avg(ppr.ListPrice ) over (partition by ppr.ProductSubcategoryID) as avgprice
+from AdventureWorks2022.Production.Product ppr 
+join AdventureWorks2022.Production.ProductSubcategory pps on ppr.ProductSubcategoryID = pps.ProductSubcategoryID 
+)
+select
+	base.ProductID 
+	,base.product 
+	,base.subcategoryName 
+	,base.listprice 
+	,cast(base.avgprice as decimal(10,2)) as avgpriceFinal
+from base
+where ListPrice > avgprice 
+order by subcategoryName, ListPrice desc;
