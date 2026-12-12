@@ -102,3 +102,17 @@ left join AdventureWorks2022.Production.ProductSubcategory pps on pps.ProductSub
 left join AdventureWorks2022.Production.ProductCategory ppc on ppc.ProductCategoryID = pps.ProductSubcategoryID 
 group by ppc.Name
 order by totalproducts desc;
+
+
+--Mostre quantos funcionários cada departamento tem hoje, ordenando do maior para o menor.
+select
+	d.Name 
+	,d.GroupName 
+	,edh.EndDate 
+	,count(d.Name ) as totalEmployeer
+from HumanResources.Department d 
+join HumanResources.EmployeeDepartmentHistory edh on edh.DepartmentID = d.DepartmentID 
+where 1=1
+and edh.EndDate is null
+group by d.Name, d.GroupName, edh.EndDate
+order by totalEmployeer desc; 
